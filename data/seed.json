@@ -1,0 +1,104 @@
+{
+  "campus": {
+    "name": "Demo City College",
+    "note": "Fictional students for a local matching prototype."
+  },
+  "subjects": [
+    "Data Structures",
+    "Organic Chemistry",
+    "Statistics"
+  ],
+  "students": [
+    {
+      "id": "s-asha",
+      "name": "Asha Mehta",
+      "year": "Year 2",
+      "subjects": ["Data Structures", "Statistics"],
+      "slots": ["Mon 18:00", "Wed 18:00", "Sat 10:00"],
+      "style": "problem-sets",
+      "zone": "Library"
+    },
+    {
+      "id": "s-rohan",
+      "name": "Rohan Iyer",
+      "year": "Year 2",
+      "subjects": ["Data Structures"],
+      "slots": ["Mon 18:00", "Thu 19:00", "Sat 10:00"],
+      "style": "problem-sets",
+      "zone": "Library"
+    },
+    {
+      "id": "s-fatima",
+      "name": "Fatima Khan",
+      "year": "Year 1",
+      "subjects": ["Data Structures", "Statistics"],
+      "slots": ["Wed 18:00", "Sat 10:00"],
+      "style": "discussion",
+      "zone": "Library"
+    },
+    {
+      "id": "s-joel",
+      "name": "Joel Mathew",
+      "year": "Year 2",
+      "subjects": ["Data Structures"],
+      "slots": ["Tue 17:00", "Thu 19:00"],
+      "style": "quiet",
+      "zone": "Hostel lounge"
+    },
+    {
+      "id": "s-mei",
+      "name": "Mei Chen",
+      "year": "Year 3",
+      "subjects": ["Organic Chemistry"],
+      "slots": ["Tue 18:00", "Fri 16:00", "Sun 11:00"],
+      "style": "discussion",
+      "zone": "Science block"
+    },
+    {
+      "id": "s-arjun",
+      "name": "Arjun Nair",
+      "year": "Year 3",
+      "subjects": ["Organic Chemistry", "Statistics"],
+      "slots": ["Tue 18:00", "Sun 11:00"],
+      "style": "discussion",
+      "zone": "Science block"
+    },
+    {
+      "id": "s-leela",
+      "name": "Leela Bose",
+      "year": "Year 2",
+      "subjects": ["Organic Chemistry"],
+      "slots": ["Fri 16:00", "Sun 11:00"],
+      "style": "quiet",
+      "zone": "Science block"
+    },
+    {
+      "id": "s-noah",
+      "name": "Noah D'Souza",
+      "year": "Year 1",
+      "subjects": ["Statistics"],
+      "slots": ["Mon 18:00", "Wed 18:00"],
+      "style": "problem-sets",
+      "zone": "Library"
+    },
+    {
+      "id": "s-priya",
+      "name": "Priya Sen",
+      "year": "Year 2",
+      "subjects": ["Statistics"],
+      "slots": ["Wed 18:00", "Sat 10:00"],
+      "style": "quiet",
+      "zone": "Library"
+    },
+    {
+      "id": "s-kabir",
+      "name": "Kabir Das",
+      "year": "Year 3",
+      "subjects": ["Data Structures", "Organic Chemistry"],
+      "slots": ["Thu 19:00", "Sat 10:00"],
+      "style": "problem-sets",
+      "zone": "Library"
+    }
+  ],
+  "groups": []
+}

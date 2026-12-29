@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Study Group Matcher</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%238ea2ff'/></svg>" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Ideathon by Skill Learners</p>
+        <h1>Study Group Matcher</h1>
+        <p class="lede">Match classmates by subject, free slots, study style, and campus zone. Demo data only.</p>
+      </div>
+      <button id="resetBtn" class="ghost" type="button">Reset demo data</button>
+    </header>
+
+    <main>
+      <section class="panel match-bar">
+        <label>
+          Subject
+          <select id="subjectSelect"></select>
+        </label>
+        <button id="matchBtn" type="button">Find groups</button>
+        <p id="matchStatus" class="status" role="status"></p>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>Suggested groups</h2>
+          <div id="suggestionList"></div>
+        </article>
+        <article class="panel">
+          <h2>Confirmed groups</h2>
+          <div id="groupList"></div>
+          <form id="joinForm" class="join-form">
+            <label>
+              Open group
+              <select id="groupSelect"></select>
+            </label>
+            <label>
+              Student
+              <select id="studentSelect"></select>
+            </label>
+            <button type="submit">Join group</button>
+          </form>
+          <p id="joinStatus" class="status" role="status"></p>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2>Seeded students</h2>
+        <div id="studentList" class="student-grid"></div>
+        <p id="unmatched" class="muted"></p>
+      </section>
+    </main>
+
+    <script src="./static-api.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

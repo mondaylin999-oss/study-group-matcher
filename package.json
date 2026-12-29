@@ -1,0 +1,16 @@
+{
+  "name": "ideathon-study-group-matcher",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local study group matcher prototype for Ideathon by Skill Learners",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "4.21.2"
+  }
+}

@@ -23,45 +23,85 @@ async function api(path, options) {
   return data;
 }
 
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
 function names(members) {
   return members.map((member) => member.name).join(", ");
 }
 
+function initials(name) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+}
+
+function avatarStack(members) {
+  return `<div class="avatars">${members
+    .map((member) => `<span class="avatar" title="${escapeHtml(member.name)}">${escapeHtml(initials(member.name))}</span>`)
+    .join("")}</div>`;
+}
+
+function chipList(values, extraClass) {
+  return values
+    .map((value) => `<span class="chip${extraClass ? ` ${extraClass}` : ""}">${escapeHtml(value)}</span>`)
+    .join("");
+}
+
 function render() {
   const current = subjectSelect.value;
-  subjectSelect.innerHTML = state.subjects.map((subject) => `<option value="${subject}">${subject}</option>`).join("");
+  subjectSelect.innerHTML = state.subjects.map((subject) => `<option value="${escapeHtml(subject)}">${escapeHtml(subject)}</option>`).join("");
   subjectSelect.value = state.subjects.includes(current) ? current : state.lastSubject;
 
   suggestionList.innerHTML = state.suggestions.length
     ? state.suggestions.map((group) => `
         <article class="card">
-          <strong>${names(group.members)}</strong>
-          <div class="muted">${group.reason}</div>
+          <div class="card-head">
+            <div>
+              ${avatarStack(group.members)}
+              <strong>${escapeHtml(names(group.members))}</strong>
+            </div>
+            <span class="badge">${group.memberIds.length}/4 seats</span>
+          </div>
+          <div class="muted reason">${escapeHtml(group.reason)}</div>
           <button type="button" data-confirm='${JSON.stringify(group.memberIds)}'>Confirm group</button>
         </article>
       `).join("")
-    : `<p class="muted">No suggested groups for this subject yet. Click Find groups.</p>`;
+    : `<p class="empty muted">No suggested groups for this subject yet. Click Find groups.</p>`;
 
   const subjectGroups = state.groups.filter((group) => group.subject === subjectSelect.value);
   groupList.innerHTML = subjectGroups.length
     ? subjectGroups.map((group) => `
         <article class="card">
-          <strong>${group.subject}</strong>
-          <div>${names(group.members)}</div>
-          <div class="muted">${group.memberIds.length}/4 members</div>
+          <div class="card-head">
+            <strong>${escapeHtml(group.subject)}</strong>
+            <span class="badge${group.memberIds.length >= 4 ? " full" : ""}">${group.memberIds.length}/4 members</span>
+          </div>
+          ${avatarStack(group.members)}
+          <div>${escapeHtml(names(group.members))}</div>
         </article>
       `).join("")
-    : `<p class="muted">No confirmed groups for this subject.</p>`;
+    : `<p class="empty muted">No confirmed groups for this subject.</p>`;
 
   const openGroups = subjectGroups.filter((group) => group.memberIds.length < 4);
   groupSelect.innerHTML = openGroups.length
-    ? openGroups.map((group) => `<option value="${group.id}">${names(group.members)}</option>`).join("")
+    ? openGroups.map((group) => `<option value="${escapeHtml(group.id)}">${escapeHtml(names(group.members))}</option>`).join("")
     : `<option value="">No group with a free seat</option>`;
 
   const taken = new Set(subjectGroups.flatMap((group) => group.memberIds));
   const joinable = state.students.filter((student) => student.subjects.includes(subjectSelect.value) && !taken.has(student.id));
   studentSelect.innerHTML = joinable.length
-    ? joinable.map((student) => `<option value="${student.id}">${student.name}</option>`).join("")
+    ? joinable.map((student) => `<option value="${escapeHtml(student.id)}">${escapeHtml(student.name)}</option>`).join("")
     : `<option value="">No eligible student</option>`;
   const canJoin = Boolean(openGroups.length && joinable.length);
   joinForm.querySelector("button").disabled = !canJoin;
@@ -70,10 +110,15 @@ function render() {
 
   studentList.innerHTML = state.students.map((student) => `
     <article class="student">
-      <strong>${student.name}</strong>
-      <div class="muted">${student.year} · ${student.zone} · ${student.style}</div>
-      <div>${student.subjects.join(", ")}</div>
-      <div class="muted">${student.slots.join(" · ")}</div>
+      <div class="student-top">
+        <span class="avatar">${escapeHtml(initials(student.name))}</span>
+        <div>
+          <strong>${escapeHtml(student.name)}</strong>
+          <div class="muted">${escapeHtml(student.year)} · ${escapeHtml(student.zone)} · ${escapeHtml(student.style)}</div>
+        </div>
+      </div>
+      <div class="chips">${chipList(student.subjects)}</div>
+      <div class="chips">${chipList(student.slots, "slot")}</div>
     </article>
   `).join("");
 
@@ -103,7 +148,8 @@ matchBtn.addEventListener("click", runMatch);
 subjectSelect.addEventListener("change", runMatch);
 
 suggestionList.addEventListener("click", async (event) => {
-  const raw = event.target.getAttribute("data-confirm");
+  const button = event.target.closest("[data-confirm]");
+  const raw = button ? button.getAttribute("data-confirm") : null;
   if (!raw) return;
   try {
     state = await api("/api/groups", {

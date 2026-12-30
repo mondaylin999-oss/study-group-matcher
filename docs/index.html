@@ -4,58 +4,97 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Study Group Matcher</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%238ea2ff'/></svg>" />
+    <meta name="description" content="Match Demo City College classmates by subject, free slots, study style, and campus zone. Browser demo with seeded data." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f4d3a'/><path d='M8 22V10h4.2c2.6 0 4.2 1.4 4.2 3.6 0 1.5-.8 2.6-2.1 3.1L17.8 22h-3.1l-3-4.8H11V22H8zm3-7.2h1.1c1.1 0 1.7-.5 1.7-1.3s-.6-1.3-1.7-1.3H11v2.6zM19 22l3.4-12h3.1L29 22h-3.1l-.6-2.3h-3.5L21.2 22H19zm3.4-4.6h2.3l-1.1-4.3-1.2 4.3z' fill='%23f4efe4'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <header class="top">
-      <div>
-        <p class="eyebrow">Ideathon by Skill Learners</p>
-        <h1>Study Group Matcher</h1>
-        <p class="lede">Match classmates by subject, free slots, study style, and campus zone. Demo data only.</p>
-      </div>
-      <button id="resetBtn" class="ghost" type="button">Reset demo data</button>
-    </header>
+    <div class="page-shell">
+      <header class="top">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">SG</div>
+          <div>
+            <p class="eyebrow">Ideathon by Skill Learners</p>
+            <h1>Study Group Matcher</h1>
+            <p class="lede">Match classmates by subject, free slots, study style, and campus zone. Demo data only.</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <p class="demo-badge">Demo mode · browser only</p>
+          <button id="resetBtn" class="ghost" type="button">Reset demo data</button>
+        </div>
+      </header>
 
-    <main>
-      <section class="panel match-bar">
-        <label>
-          Subject
-          <select id="subjectSelect"></select>
-        </label>
-        <button id="matchBtn" type="button">Find groups</button>
-        <p id="matchStatus" class="status" role="status"></p>
-      </section>
+      <ol class="steps" aria-label="Demo workflow">
+        <li><span>1</span> Pick a subject</li>
+        <li><span>2</span> Find groups</li>
+        <li><span>3</span> Confirm a group</li>
+        <li><span>4</span> Join a classmate</li>
+      </ol>
 
-      <section class="grid">
-        <article class="panel">
-          <h2>Suggested groups</h2>
-          <div id="suggestionList"></div>
-        </article>
-        <article class="panel">
-          <h2>Confirmed groups</h2>
-          <div id="groupList"></div>
-          <form id="joinForm" class="join-form">
+      <main>
+        <section class="panel match-bar">
+          <div class="match-copy">
+            <h2>Find a study group</h2>
+            <p class="muted">Choose a seeded subject. Matching uses shared slots, study style, and campus zone.</p>
+          </div>
+          <div class="match-controls">
             <label>
-              Open group
-              <select id="groupSelect"></select>
+              Subject
+              <select id="subjectSelect"></select>
             </label>
-            <label>
-              Student
-              <select id="studentSelect"></select>
-            </label>
-            <button type="submit">Join group</button>
-          </form>
-          <p id="joinStatus" class="status" role="status"></p>
-        </article>
-      </section>
+            <button id="matchBtn" type="button">Find groups</button>
+          </div>
+          <p id="matchStatus" class="status" role="status"></p>
+        </section>
 
-      <section class="panel">
-        <h2>Seeded students</h2>
-        <div id="studentList" class="student-grid"></div>
-        <p id="unmatched" class="muted"></p>
-      </section>
-    </main>
+        <section class="grid">
+          <article class="panel">
+            <div class="panel-head">
+              <h2>Suggested groups</h2>
+              <p class="muted">Review the overlap, then confirm a group of three so a fourth student can join.</p>
+            </div>
+            <div id="suggestionList"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head">
+              <h2>Confirmed groups</h2>
+              <p class="muted">Confirmed groups stay in this browser until you reset the demo.</p>
+            </div>
+            <div id="groupList"></div>
+            <form id="joinForm" class="join-form">
+              <h3>Join an open group</h3>
+              <label>
+                Open group
+                <select id="groupSelect"></select>
+              </label>
+              <label>
+                Student
+                <select id="studentSelect"></select>
+              </label>
+              <button type="submit">Join group</button>
+            </form>
+            <p id="joinStatus" class="status" role="status"></p>
+          </article>
+        </section>
+
+        <section class="panel roster">
+          <div class="panel-head">
+            <h2>Seeded students</h2>
+            <p class="muted">Ten fictional classmates at Demo City College. Names, slots, and zones are sample data.</p>
+          </div>
+          <div id="studentList" class="student-grid"></div>
+          <p id="unmatched" class="muted unmatched"></p>
+        </section>
+      </main>
+
+      <footer class="site-foot">
+        <p>Practice demo for Ideathon by Skill Learners. Progress is stored in this browser only.</p>
+      </footer>
+    </div>
 
     <script src="./static-api.js"></script>
     <script src="./app.js"></script>
